@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShoppingCart, Search, Menu, X, ArrowRight, Download, Check, Star, Filter, ChevronRight } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, ArrowRight, Download, Check, Star, Filter, ChevronRight, Layers } from 'lucide-react';
 import { PRODUCTS, Product, cn } from './lib/utils';
 
 // --- Components ---
@@ -53,59 +53,137 @@ const Navbar = ({ cartCount, onOpenCart, onSelectCategory }: { cartCount: number
 
 const Hero = ({ onOpenSample, onExplore }: { onOpenSample: () => void, onExplore: () => void }) => {
   return (
-    <section className="relative h-screen flex items-center px-6 md:px-12 pt-20 overflow-hidden">
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-accent/5 -z-10 skew-x-[-12deg] translate-x-20" />
-      
-      <div className="max-w-4xl">
+    <section className="relative min-h-screen pt-28 pb-12 px-6 md:px-12 flex items-center overflow-hidden bg-paper">
+      {/* Subtle CAD Grid Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] pointer-events-none" 
+        style={{ 
+          backgroundImage: 'linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)', 
+          backgroundSize: '40px 40px' 
+        }} 
+      />
+
+      <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
+        {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <span className="text-accent font-medium tracking-[0.3em] uppercase text-xs mb-4 block">8+ Years of Drafting Excellence</span>
-          <h1 className="text-6xl md:text-8xl font-serif leading-[0.9] mb-8 tracking-tighter">
-            Readymade <br />
-            <span className="italic text-accent">Floor Plans.</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ink/10 text-xs font-mono uppercase tracking-widest mb-8 bg-white/50 backdrop-blur-sm">
+            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            8+ Years of Excellence
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-serif leading-[1.05] mb-6 tracking-tight">
+            Precision <br />
+            <span className="italic text-ink/60">CAD Drafting</span> <br />
+            & Floor Plans.
           </h1>
-          <p className="text-lg text-ink/60 max-w-lg mb-10 leading-relaxed">
-            Professional .dwg designs for Architects, Engineers, and Contractors. Precision-engineered architectural blueprints starting from India.
+          
+          <p className="text-lg text-ink/60 mb-10 max-w-md leading-relaxed">
+            Professional .dwg designs for Architects, Engineers, and Contractors. Ready-to-use architectural blueprints starting from India.
           </p>
-          <div className="flex flex-wrap gap-4">
+          
+          <div className="flex flex-wrap gap-4 mb-16">
             <button onClick={onExplore} className="bg-ink text-paper px-8 py-4 rounded-full font-medium flex items-center gap-2 hover:bg-accent transition-colors group">
-              Download Plans
+              Explore Collection
               <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
             </button>
-            <button onClick={onOpenSample} className="border border-ink/20 px-8 py-4 rounded-full font-medium hover:bg-ink/5 transition-colors">
-              View Samples
+            <button onClick={onOpenSample} className="border border-ink/20 bg-white/50 backdrop-blur-sm px-8 py-4 rounded-full font-medium hover:bg-ink/5 transition-colors flex items-center gap-2">
+              <Download size={18} />
+              Free Sample
             </button>
           </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-6 border-t border-ink/10 pt-8 max-w-lg">
+            <div>
+              <div className="text-3xl font-serif mb-1">100%</div>
+              <div className="text-[10px] uppercase tracking-widest text-ink/50 font-bold">Editable .DWG</div>
+            </div>
+            <div>
+              <div className="text-3xl font-serif mb-1">500+</div>
+              <div className="text-[10px] uppercase tracking-widest text-ink/50 font-bold">Ready Plans</div>
+            </div>
+            <div>
+              <div className="text-3xl font-serif mb-1">Vastu</div>
+              <div className="text-[10px] uppercase tracking-widest text-ink/50 font-bold">Compliant</div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Visuals */}
+        <motion.div 
+          className="relative h-[600px] hidden lg:block"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
+          {/* Main Image */}
+          <div className="absolute inset-0 rounded-[2rem] overflow-hidden border border-ink/10 shadow-2xl bg-gray-100">
+            <img 
+              src="https://images.unsplash.com/photo-1503387762-592dee58c460?auto=format&fit=crop&w=1200&q=80" 
+              alt="CAD Floor Plan" 
+              loading="lazy"
+              className="w-full h-full object-cover grayscale contrast-125 opacity-90 mix-blend-multiply" 
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-paper/40 to-transparent" />
+          </div>
+
+          {/* Floating Element 1 */}
+          <motion.div 
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+            className="absolute -bottom-8 -left-8 bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-ink/10 w-64"
+          >
+            <div className="flex items-center gap-4 mb-3">
+              <div className="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent">
+                <Layers size={24} />
+              </div>
+              <div>
+                <div className="text-sm font-bold">Organized Layers</div>
+                <div className="text-xs text-ink/60">Standard naming</div>
+              </div>
+            </div>
+            <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+              <div className="h-full bg-accent w-3/4 rounded-full" />
+            </div>
+          </motion.div>
+
+          {/* Floating Element 2 */}
+          <motion.div 
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 1, duration: 0.6 }}
+            className="absolute -top-8 -right-8 bg-white p-2 rounded-2xl shadow-xl border border-ink/10"
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=400&q=80" 
+              alt="Detail" 
+              loading="lazy"
+              className="w-40 h-40 object-cover rounded-xl grayscale contrast-125 mix-blend-multiply opacity-80" 
+              referrerPolicy="no-referrer"
+            />
+          </motion.div>
+
+          {/* Testimonial Box */}
+          <motion.div 
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.6 }}
+            className="absolute top-1/2 -translate-y-1/2 -left-12 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-ink/10 max-w-[220px]"
+          >
+            <div className="flex gap-1 mb-3">
+              {[1,2,3,4,5].map(i => <Star key={i} size={14} className="fill-accent text-accent" />)}
+            </div>
+            <p className="text-sm font-medium italic leading-snug">"The most precise floor plans for my projects. Er. Nitin's expertise is evident."</p>
+            <p className="text-[10px] mt-3 opacity-50 uppercase tracking-widest font-bold">— Rajesh K., Civil Engineer</p>
+          </motion.div>
         </motion.div>
       </div>
-
-      <motion.div 
-        className="hidden lg:block absolute right-12 top-1/2 -translate-y-1/2 w-[450px]"
-        initial={{ opacity: 0, scale: 0.9, rotate: 5 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 1.2, delay: 0.2 }}
-      >
-        <div className="relative aspect-[3/4] rounded-t-[200px] overflow-hidden shadow-2xl border-4 border-white bg-gray-100">
-          <img 
-            src="https://images.unsplash.com/photo-1503387762-592dee58c460?auto=format&fit=crop&w=1200&q=80" 
-            alt="CAD Floor Plan"
-            loading="lazy"
-            className="w-full h-full object-cover grayscale contrast-125"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-ink/5" />
-        </div>
-        <div className="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl max-w-[200px]">
-          <div className="flex gap-1 mb-2">
-            {[1,2,3,4,5].map(i => <Star key={i} size={12} className="fill-accent text-accent" />)}
-          </div>
-          <p className="text-xs font-medium italic">"The most precise floor plans for my projects. Er. Nitin's expertise is evident."</p>
-          <p className="text-[10px] mt-2 opacity-50 uppercase tracking-widest">— Rajesh K., Civil Engineer</p>
-        </div>
-      </motion.div>
     </section>
   );
 };
